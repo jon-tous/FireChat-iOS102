@@ -35,6 +35,11 @@ struct ChatView: View {
                     }
                 }
             }
+            .safeAreaInset(edge: .bottom) {
+                SendMessageView { messageText in
+                    // TODO: save message in firestore
+                }
+            }
         }
     }
 }
@@ -67,6 +72,39 @@ struct MessageRow: View {
             )
             .padding(isOutgoing ? .trailing : .leading, 12)
             .containerRelativeFrame(.horizontal, count: 7, span: 5, spacing: 0, alignment: isOutgoing ? .trailing : .leading)
+    }
+}
+
+struct SendMessageView: View {
+    var onSend: (String) -> Void
+
+    @State private var messageText: String = ""
+
+    var body: some View {
+        HStack(alignment: .bottom, spacing: 0) {
+            TextField("Message", text: $messageText, axis: .vertical)
+                .padding(.leading)
+                .padding(.trailing, 4)
+                .padding(.vertical, 8)
+
+            // Send message button
+            Button {
+                onSend(messageText)
+                messageText = ""
+            } label: {
+                Image(systemName: "arrow.up.circle.fill")
+                    .resizable()
+                    .frame(width: 30, height: 30)
+                    .bold()
+                    .padding(4)
+            }
+            .disabled(messageText.isEmpty)
+        }
+        .overlay(RoundedRectangle(cornerRadius: 19).stroke(Color(uiColor: .systemGray2)))
+        .padding(.horizontal)
+        .padding(.vertical, 8)
+        .background(.thickMaterial)
+        //        .focused($isMessageFieldFocused)
     }
 }
 
