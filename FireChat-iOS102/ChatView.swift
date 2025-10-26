@@ -37,7 +37,7 @@ struct ChatView: View {
             }
             .safeAreaInset(edge: .bottom) {
                 SendMessageView { messageText in
-                    // TODO: save message in firestore
+                    messageManager.sendMessage(text: messageText, username: authManager.userEmail ?? "")
                 }
             }
         }
