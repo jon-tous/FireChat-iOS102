@@ -20,18 +20,8 @@ struct FireChat_iOS102App: App {
     var body: some Scene {
         WindowGroup {
             if authManager.user != nil {
-                NavigationStack {
-                    Text("Welcome to FireChat!")
-                        .navigationTitle("Chat")
-                        .navigationBarTitleDisplayMode(.inline)
-                        .toolbar {
-                            ToolbarItem {
-                                Button("Sign out") {
-                                    authManager.signOut()
-                                }
-                            }
-                        }
-                }
+                ChatView()
+                    .environment(authManager)
             } else {
                 LoginView()
                     .environment(authManager)
