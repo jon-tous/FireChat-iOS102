@@ -17,7 +17,7 @@ struct FireChat_iOS102App: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            LoginView()
         }
     }
 }
